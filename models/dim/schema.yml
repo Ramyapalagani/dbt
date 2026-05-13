@@ -1,0 +1,34 @@
+models:
+    - name: dim_listings_cleansed
+      description: "A starter dbt model"
+      columns:
+        - name: listing_id
+          description: "this is the key"
+          data_tests:
+            - unique
+            - not_null
+        - name: minimum_nights
+          description: "MINIMUM NIGHTS STAYED"
+          data_tests:
+            - positive_test
+        - name: host_id
+          data_tests:
+            - not_null
+            - relationships:
+                arguments:
+                  to: ref('dim_host_cleansed')
+                  field: host_id
+
+        - name: room_type
+          data_tests:
+          - accepted_values:
+              arguments: 
+                values: ['Entire home/apt', 'Private room', 'Shared room', 'Hotel room']
+
+    - name: dim_listings_w_hosts
+      description: "A starter dbt model"
+      columns:
+        - name: minimum_nights
+          description: "MINIMUM NIGHTS STAYED"
+          data_tests:
+            - positive_test     

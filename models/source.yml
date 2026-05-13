@@ -1,0 +1,11 @@
+sources:
+   - name: raw_data
+     database: RAW_DATA_DB
+     schema: RAW_DATA_SCHEMA
+     tables:
+       - name: hosts
+         identifier: RAW_HOSTS #official name of table
+       - name: listings
+         identifier: RAW_LISTINGS #official name of table
+       - name: reviews
+         identifier: raw_reviews

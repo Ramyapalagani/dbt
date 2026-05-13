@@ -1,0 +1,1 @@
+select * from {{ ref("dim_host_cleansed") }} where host_name is null or is_superhost is not null
