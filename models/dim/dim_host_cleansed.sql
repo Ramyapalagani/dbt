@@ -1,3 +1,9 @@
+{{
+    config(
+        materialized = 'table',
+        tags = ["dim"]
+    )
+}}
 WITH src_hosts AS (
  SELECT
   host_id,
