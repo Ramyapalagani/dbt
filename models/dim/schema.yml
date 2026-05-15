@@ -1,6 +1,9 @@
 models:
     - name: dim_listings_cleansed
       description: "A starter dbt model"
+      config:
+        tags:
+          - dim
       columns:
         - name: listing_id
           description: "this is the key"
